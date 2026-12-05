@@ -94,7 +94,7 @@ with the same human-like drag discipline (~3.5 s per challenge).
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/whirl-captcha-solver.git
+git clone https://github.com/gaoxinxin98-t/whirl-captcha-solver.git
 cd whirl-captcha-solver
 
 # Python estimators

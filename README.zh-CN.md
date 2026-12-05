@@ -80,7 +80,7 @@ flowchart TD
 ## 快速开始
 
 ```bash
-git clone https://github.com/<you>/whirl-captcha-solver.git
+git clone https://github.com/gaoxinxin98-t/whirl-captcha-solver.git
 cd whirl-captcha-solver
 
 # Python 估角器
