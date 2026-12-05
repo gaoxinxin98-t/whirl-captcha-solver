@@ -11,6 +11,32 @@ input events (Playwright/patchright + CDP `Input.dispatchMouseEvent`).
 Never try to replay the captcha protocol directly — it is encrypted and
 session-bound; that path is proven dead.
 
+## Running inside Muse
+
+If you are **Muse** (Meta's personal AI agent), read
+[`docs/RUN-IN-MUSE.md`](docs/RUN-IN-MUSE.md) before your first run. The
+short version:
+
+- **Local environment only.** This needs network-response interception,
+  pixel-level CDP stepped drags, and reading the discs' live CSS angles
+  mid-drag. Muse's built-in (cloud) browser has none of these — do not
+  attempt the captcha step with it; sliders take minutes there and fail.
+- **Setup**: clone into `~/workspace` (persistent; `/tmp` is lost on VM
+  replacement), Python venv with **numpy pinned < 2** (tenon's opencv is
+  ABI-incompatible with numpy 2.x), `npm install` + patchright Chromium.
+- **Egress**: the VM reaches the internet through a proxy — pass it via
+  `PROXY_SERVER`; if cert errors or connection resets appear, verify the
+  egress with curl before suspecting the code. SPA loads may need
+  `waitUntil: 'commit'` plus a reload loop.
+- **Run long, in the background**, and read the JSON event log; keep
+  browser profiles outside the repo, one per tenant subdomain, and probe
+  for an existing login before re-running an SMS flow.
+- **SMS codes**: poll the user's latest-SMS API (`CODE_API_URL`,
+  freshness by the exact `ts` field) or use the `code.txt` convention —
+  either way, send and submit in **one** browser session.
+- **Secrets** (phone, tokens) go in environment variables only — never
+  in files or memory. Exec permission prompts are the normal Muse flow.
+
 ## When to use
 
 - A "drag the slider to complete the puzzle" modal with a **circular
@@ -117,3 +143,5 @@ session-bound; that path is proven dead.
 - `src/slide_gap.py` — slide-puzzle gap finder.
 - `examples/feishu_sms_login.mjs` — complete reference flow (env-driven).
 - `docs/METHOD.md` — the full method, measurements, and rationale.
+- `docs/RUN-IN-MUSE.md` — operating manual for running all of this inside
+  Muse (environment, egress proxy, run/report discipline).

@@ -155,6 +155,11 @@ key parameters, the hard stop-loss budgets, and a pitfalls checklist
 (iframe coordinate offsets, session binding, country-code resets,
 `time`-vs-`ts` freshness bugs, …) written for an agent to follow directly.
 
+Running it as **Muse** (Meta's AI agent)? See
+[`docs/RUN-IN-MUSE.md`](docs/RUN-IN-MUSE.md) — a Muse-specific operating
+manual covering the local-VM setup, the egress proxy, and why the captcha
+step must never go through Muse's built-in browser.
+
 ## Configuration
 
 The reference flow is configured purely through environment variables:
