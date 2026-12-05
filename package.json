@@ -1,0 +1,1 @@
+{"dependencies":{"patchright":"^1.64.3"},"description":"Solve ByteDance verifyCenter whirl (rotate) captchas in a real browser: seam-ring angle estimation, rate calibration, stepped drags.","engines":{"node":">=18"},"license":"MIT","name":"whirl-captcha-solver","scripts":{"example:feishu-login":"node examples/feishu_sms_login.mjs"},"type":"module","version":"0.1.0"}

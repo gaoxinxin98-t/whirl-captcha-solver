@@ -1,0 +1,25 @@
+# browser profiles & session state
+profile/
+profile-*/
+*.json.state
+
+# node
+node_modules/
+package-lock.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# captured challenge images & screenshots
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# logs & scratch
+*.log
+*-state.json
+tmp/
